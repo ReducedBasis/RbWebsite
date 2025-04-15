@@ -8,12 +8,12 @@ The target audience is people interested in the simulations of PDEs, from beginn
 
 See below the links for details on different RBM and simple numerical examples with jupyter notebook:
 
-- [Click here](/docs/pod) for the link to the POD-Galerkin
+- [Click here](/docs/pod) for the link to the Galerkin Proper Orthogonal Decomposition (POD-Galerkin)
 - [Click here](/docs/podi) for the link to the POD+interpolation method (PODI)
-- [Click here](/docs/eim) for the link to the empirical interpolation method (EIM)
+- [Click here](/docs/eim) for the link to the Empirical Interpolation Method (EIM)
 - [Click here](/docs/nirb2grid) for the link to the NIRB 2-grid method
 - [Click here](/docs/pbdw) for the link to PBDW
-
+- [Click here](/docs/poddlrom) for the link to the POD + Deep Learning-based Reduced Order Models (POD-DL-ROM)
 
 The objective of RBM is to find very quickly accurate approximations of parameter-dependent functions of the generic form
 
@@ -61,7 +61,10 @@ $$\begin{equation}
   d_n(\mathcal{S}_h,V)= \underset{\mathbf{Y}_n}{\inf} \{ E(\mathcal{S}_h;\mathbf{Y}_n); \mathrm{ \mathbf{Y}_n \ is\ a\ \textrm{ n-dimensional}\ subspace\ of \  } V \}.
 \end{equation}$$
 
-To approximate any solution in $\mathcal{S}_h$, we create a $N$-dimensional subspace of $V_h \subset V$ denoted $V_h^N$ and a Reduced Basis (RB) of this space. RBM aim at approximating any solution belonging to $\mathcal{S}_h$ with a small number of basis functions $N$. The optimal reduced space $V_h^N$ may not be found but there exists two main algorithms to find reduced spaces that can approximate well any solution of $\mathcal{S}_h$: the Proper Orthogonal Decomposition (POD) or greedy algorithms. In general, greedy algorithms are more efficient if they are combined with aposteriori errors. In both cases, the set of basis functions is derived from HF solutions for several well chosen parameter values, $\{u_h(\mu_1),\dots,u_h(\mu_N)\}$, called snapshots. 
+To approximate any solution in $\mathcal{S}_h$, we create a $N$-dimensional subspace of $V_h \subset V$ denoted $V_h^N$ and a Reduced Basis (RB) of this space. RBM aim at approximating any solution belonging to $\mathcal{S}_h$ with a small number of basis functions $N$. The optimal reduced space $V_h^N$ may not be found but there exists two main algorithms to find reduced spaces that can approximate well any solution of $\mathcal{S}_h$: the Proper Orthogonal Decomposition (POD) or greedy algorithms. In general, greedy algorithms are more efficient if they are combined with aposteriori errors. In both cases, the set of basis functions is derived from HF solutions for several well chosen parameter values, $\{u_h(\mu_1),\dots,u_h(\mu_N)\}$, called snapshots.
+
+[Visit this notebook](/post/offline) for a comparison between POD/Greedy/SVD/rSVD offline algorithms.
+
 The small Kolmogorov n-width (5) implies that the manifold $\mathcal{S}_h$ can be approximated with very few RB functions, provided that the parameters are chosen for the RB construction properly. Thanks to that, RBM enable HF real-time simulations and widely reduce the computational costs, with speedups that can reach several orders of magnitude.
 
 
