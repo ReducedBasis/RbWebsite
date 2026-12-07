@@ -18,10 +18,8 @@ The repository contains material on several reduced-order modelling techniques, 
 - Generalized Empirical Interpolation Method (GEIM)
 - Proper Orthogonal Decomposition (POD)
 - Singular Value Decomposition and POD
-- POD-Galerkin reduced-order models
 - POD interpolation (PODI)
 - Parameterized-Background Data-Weak (PBDW) methods
-- PBDW methods for Helmholtz problems
 - Non-Intrusive Reduced Basis methods (NIRB)
 - Randomized SVD
 - POD-based deep-learning reduced-order models (POD-DL-ROM)
@@ -115,7 +113,6 @@ RbWebsite/
 ├── CITATION.cff
 ├── codemeta.json
 ├── LICENSE
-├── LICENSE.md
 ├── README.md
 ├── requirements.txt
 ├── requirements-full.txt
@@ -145,21 +142,9 @@ The `content/` directory contains the scientific and pedagogical source material
 
 The `public/` directory is the generated website and is maintained as a separate Git repository/submodule for deployment through GitHub Pages.
 
-## Building the website
+## The website
 
 The website is built using **Hugo** and **Hugo Blox Builder**.
-
-With Hugo Extended installed, the website can be generated with:
-
-```bash
-hugo
-```
-
-For local development:
-
-```bash
-hugo server
-```
 
 The generated website is written to:
 
@@ -221,10 +206,9 @@ ENSTA — UMA
 
 ## License
 
-Licensing information is provided in the `LICENSE` and `LICENSE.md` files included in this repository.
+The original code, Jupyter notebooks, and project-specific material in this
+repository are distributed under the Apache License 2.0. See `LICENSE`.
 
-## Acknowledgements
-
-The website is generated with Hugo and Hugo Blox Builder.
-
-The project also relies on the Python scientific-computing ecosystem and Jupyter for the reproducible numerical examples.
+This project uses components from Hugo Blox Builder, distributed under the
+MIT License. The corresponding copyright and license notice is provided in
+`THIRD_PARTY_LICENSES/HugoBlox-MIT.txt`.

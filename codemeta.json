@@ -5,6 +5,7 @@
   "description": "A collection of reproducible Python/Jupyter notebooks and web resources devoted to reduced basis methods and model order reduction.",
   "version": "1.0.0",
   "codeRepository": "https://github.com/ReducedBasis/RbWebsite",
+  "license": "https://spdx.org/licenses/Apache-2.0.html",
   "url": "https://reducedbasis.github.io/",
   "programmingLanguage": [
     "Python",
