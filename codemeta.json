@@ -1,0 +1,31 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "Reduced Basis Methods: Interactive Python Notebooks",
+  "description": "A collection of reproducible Python/Jupyter notebooks and web resources devoted to reduced basis methods and model order reduction.",
+  "version": "1.0.0",
+  "codeRepository": "https://github.com/ReducedBasis/RbWebsite",
+  "url": "https://https://reducedbasis.github.io/",
+  "programmingLanguage": [
+    "Python",
+    "Jupyter Notebook"
+  ],
+  "keywords": [
+    "reduced basis methods",
+    "model order reduction",
+    "parameterized PDEs",
+    "scientific computing",
+    "Jupyter"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Elise",
+      "familyName": "Grosjean",
+      "affiliation": {
+        "@type": "Organization",
+          "name": "ENSTA, UMA"
+      }
+    }
+  ]
+}

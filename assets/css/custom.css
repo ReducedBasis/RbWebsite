@@ -1,0 +1,125 @@
+/* =========================================
+   Reduced Basis Methods - Custom design
+   ========================================= */
+
+/* Palette de couleurs */
+:root {
+    --rbm-green: #205B56;
+    --rbm-ivory: #FAF7F1;
+    --rbm-ochre: #C58A45;
+    --rbm-turquoise: #377F77;
+}
+
+/* Fond ivoire de la page d'accueil */
+/* Fond ivoire sur l'ensemble du site */
+html,
+body {
+    background-color: var(--rbm-ivory) !important;
+}
+
+/* Fond des sections de la page d'accueil */
+.zellige-hero,
+.rbm-features {
+    background-color: var(--rbm-ivory);
+}
+
+/* Titres */
+.zellige-hero h1,
+.rbm-features h2,
+.rbm-features h3 {
+    color: var(--rbm-green);
+}
+
+/* Frise décorative en zelliges */
+.zellige-hero::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 70px;
+    margin-top: 0px;
+    background-image: url("/uploads/zellige.jpg");
+    background-repeat: repeat-x;
+    background-size: 315px auto;
+    background-position: center bottom;
+    border-top: 0px solid var(--rbm-ochre);
+    border-bottom: 0px solid var(--rbm-ochre);
+}
+
+/* Bouton Read the docs */
+.zellige-hero a[href="/docs/"] {
+    background-color: var(--rbm-green) !important;
+    color: white !important;
+    border-radius: 8px;
+}
+
+/* Survol du bouton */
+.zellige-hero a[href="/docs/"]:hover {
+    background-color: var(--rbm-turquoise) !important;
+}
+
+/* Icônes de la section Main features */
+.rbm-features svg {
+    color: var(--rbm-green);
+}
+
+/* Box Reduced Basis Methods */
+.rbm-card {
+    background: var(--rbm-green) !important;
+    color: white !important;
+    border-radius: 20px;
+    border: 2px solid var(--rbm-ochre);
+}
+
+/* Titre et texte de la box */
+.rbm-card h2,
+.rbm-card p {
+    color: white !important;
+}
+
+/* Bouton Get Started */
+.rbm-card a {
+    background-color: var(--rbm-ivory) !important;
+    color: var(--rbm-green) !important;
+}
+
+/* Contact */
+.rbm-contact {
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--rbm-green);
+}
+/* Configuration compacte du Hero */
+.zellige-hero {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    margin-top: 0 !important;
+}
+
+/* Conteneur extérieur */
+.zellige-hero .relative.isolate {
+    padding-top: 15px !important;
+    padding-bottom: 0 !important;
+}
+
+/* Supprimer la limitation de largeur et les espaces internes */
+.zellige-hero .max-w-2xl {
+    max-width: 1400px !important;
+    width: 100% !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+/* Titre principal */
+.zellige-hero h1 {
+    font-size: clamp(1.6rem, 2.5vw, 2rem) !important;
+    font-weight: 600;
+    line-height: 1.2 !important;
+    margin-top: 0 !important;
+    margin-bottom: 15px !important;
+    color: var(--rbm-green);
+    text-align: center;
+}
+/* Titres de toutes les pages */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--rbm-green) !important;
+}
