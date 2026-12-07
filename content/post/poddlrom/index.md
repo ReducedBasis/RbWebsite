@@ -87,8 +87,9 @@ $$\begin{align*}
 Here, $\mu=(\mu_1,\mu_2,\mu_3,\mu_4)$ is our parameter of interest.
 We employ P1 elements with a backward time scheme of order 2.
 
-The parameter set is given by $[0.002, 0.005] × [30, 70] × [0.4, 0.6]^2$
+In the paper "POD-DL-ROM: Enhancing deep learning-based reduced order models for nonlinear parametrized PDEs by proper orthogonal decomposition", the parameter set is given by $[0.002, 0.005] × [30, 70] × [0.4, 0.6]^2$.
 
+We tested the method below with $\mu_1=0.004$, $\mu_2 \in [10,100]$, $\mu_3 \in [0.4, 0.6]$ and $\mu_4=0.5$ and 20 time steps (to reduce the costs of the offline stage). 
 
 
 ```python

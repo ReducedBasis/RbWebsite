@@ -6,7 +6,6 @@ date: 2024-12-01
 Upcoming methods:
 
 
-- GEIM
 
 - PBDW with Sgreedy
 

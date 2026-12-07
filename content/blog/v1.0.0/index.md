@@ -1,6 +1,6 @@
 ---
-title: PBDW v1 released!
-summary: PBDW documentation
-date: 2024-12-01
+title: GEIM released!
+summary: GEIM documentation
+date: 2026-04-01
 ---
-[link to PBDW](/docs/pbdw)
+[link to GEIM](/docs/geim)
