@@ -46,11 +46,32 @@ The purpose of RBM is to very quickly find a good finite dimensional approximati
   <div>
     With our discretization method, we seek an approximation $u_h(\mu) \in V_h \subset \mathbb{R}^{\mathcal{N}}$, where $\mathcal{N}$ can be very large! RBM can be viewed from an encoder–decoder perspective.
 
-Indeed, let $N \ll \mathcal{N}$ and let
+Let us introduce the discrete solution manifold
 
-\[D: \mathbb{R}^N \to \mathbb{R}^{\mathcal{N}} \]
+$$\begin{equation}
+  \mathcal{S}_h=\{u_h(\mu)\in V_h| \ \mu \in \mathcal{G}\}.
+\end{equation}$$ 
 
-be a decoder. From a small number of reduced coordinates, it produces an approximation of $u_h(\mu)$ in the high-dimensional space $V_h \subset V$.
+
+For $N \ll \mathcal{N}$, we consider the following
+encoder–decoder framework:
+
+\[
+\underbrace{
+\mathcal S_h
+\xrightarrow{\ E\ }
+\underbrace{\mathbb R^N}_{\text{reduced coordinates space}}
+\xrightarrow{\ D\ }
+V_h
+}_{D\circ E}.
+\]
+
+
+The decoder is 
+
+\[D: \mathbb{R}^N \to \mathbb{R}^{\mathcal{N}}. \]
+
+From a small number of reduced coordinates, it produces an approximation of $u_h(\mu)$ in the high-dimensional space $V_h \subset V$.
 
 
 An encoder is the mapping that associates the high-fidelity solution with its reduced latent representation:
@@ -67,22 +88,73 @@ D(E(u_h(\mu))) \approx u_h(\mu), \qquad \forall \mu \in \mathcal{G}.
 \]
 
 
-Let us denote by $\alpha \in \mathbb{R}^N$ the latent variable. In RBM, the decoder is often linear:
+More generally, this approximation problem can be formulated as
+
+\[
+\underset{D,E}{\inf}\;
+\underset{v\in\mathcal S_h}{\sup}
+\left\|v-D(E(v))\right\|_V,
+\]
+
+where the infimum is taken over suitable classes of
+encoders and decoders. Depending on the assumptions
+on $E$ and $D$, different approximation frameworks arise:
+
+| Encoder $E$ | Decoder $D$ | Approximation framework |
+| :---: | :---: | :--- |
+| Linear | Linear | Approximation numbers |
+| **Linear or nonlinear** | **Linear** | **Kolmogorov widths (RBM framework)** |
+| Linear | Linear or nonlinear | Sensing numbers |
+| Linear or nonlinear | Linear or nonlinear | Nonlinear approximation |
+
+Let us denote by $\alpha \in \mathbb{R}^N$ the latent
+variable. In classical RBM, the decoder is linear:
 
 \[
 D(\alpha)= \sum_{i=1}^N \alpha_i \Phi_i,
 \]
 
-where $(\Phi_1,\dots,\Phi_N)$ is a basis of a reduced space $V_N \subset V_h$.
+where $(\Phi_1,\dots,\Phi_N)$ is a basis of a reduced
+space $V_N \subset V_h$.
 
-
-When the basis is orthonormal, the encoder is often given by the projection of $u_h(\mu)$ onto the reduced space $V_N$:
+The optimal worst-case approximation error associated
+with this framework is characterized by the Kolmogorov
+$N$-width:
 
 \[
-E(u_h(\mu)) = \bigl((u_h(\mu), \Phi_i)\bigr)_{i=1}^N,
+d_N(\mathcal M_h)_V =
+\underset{\substack{V_N\subset V_h\\
+\dim(V_N)\leq N}}{\inf}
+\;
+\underset{v\in\mathcal S_h}{\sup}
+\;
+\underset{w\in V_N}{\inf}
+\|v-w\|_V.
 \]
 
-meaning that it computes the coefficients of $u_h(\mu)$ into the reduced basis.
+When $V$ is a Hilbert space and the reduced basis is
+orthonormal with respect to the inner product of $V$,
+the optimal encoder for a fixed reduced space is given
+by the orthogonal projection:
+
+\[
+E(u_h(\mu)) =
+\bigl((u_h(\mu), \Phi_i)_V\bigr)_{i=1}^N.
+\]
+
+It therefore computes the coefficients of $u_h(\mu)$
+in the reduced basis, so that
+
+\[
+D(E(u_h(\mu))) = P_{V_N}u_h(\mu).
+\]
+
+Although this encoder is linear, its direct evaluation
+requires knowledge of the high-fidelity solution.
+The challenge in RBM is thus to efficiently compute
+the reduced coordinates without solving the original
+high-dimensional problem.
+
   </div>
 </details>
 
@@ -127,44 +199,94 @@ $$\boxed{ u(\mu) \simeq \sum_{i=1}^N \alpha_i(\mu) u(\mu_i)}$$
 
 __Example 2__ (or counterexample)
 
-Let us consider the function
+Let us now consider a family of translated Gaussian
+functions:
 
-$$ u(x; \ \mu) = \mathrm{sin}(\pi (x-\mu)) $$
+\[
+u(x;\mu)=
+\exp\left(-\frac{(x-\mu)^2}{2\sigma^2}\right),
+\qquad \sigma\ll 1.
+\]
 
-Let $\mu_1 = 0$. Then:
+Here, the parameter $\mu$ controls the spatial location
+of the Gaussian peak, while $\sigma$ controls its width.
 
-$$u(x; \ \mu_1) =\mathrm{sin}(\pi x)$$
+For $\sigma=0.05$, let us consider two parameter values,
+$\mu_1=0.3$ and $\mu_2=0.7$. The corresponding solutions are
 
-Let $\mu_2 = 1$. Then
+\[
+u(x;\mu_1)=\exp\left(-200(x-0.3)^2\right),
+\]
 
-$$
-\begin{align*}                                                                                                               
-       u(x; \ \mu_2) &=\mathrm{sin}(\pi (x-1))\\                                                                                 
-       &=-\mathrm{sin}(\pi x)
- \end{align*}
- $$
+and
 
-We plot these two solutions in Figure 2.
-We observe that the two solutions are shifted relative to each other.
-If we consider a solution lying between these two (as in Figure 2) and attempt to approximate it by a linear combination of the solutions associated with $\mu_1$ and $\mu_2$ (Figure 3), we observe that the result is not satisfactory. Thus, many parameters are required in that case (the linear combination may increase or decrease the amplitude, but it cannot account for the shift).
-
+\[
+u(x;\mu_2)=\exp\left(-200(x-0.7)^2\right).
+\]
 
 <div style="display: flex; flex-direction: column; align-items: center;">
-  <img src="/uploads/notspan2.png" alt="Figure 1" width="400">
+  <img src="/uploads/notspan1.png" alt="Translated Gaussian functions" width="400">
   <div style="text-align: center; margin-top: 0.5em;">
-    Figure 2: Solution for $\mu_1$ and $\mu_2$ 
+    Figure 2: Solutions associated with $\mu_1=0.3$
+    and $\mu_2=0.7$.
   </div>
 </div>
 
+Unlike in the previous example, varying the parameter
+does not simply change the amplitude of the solution:
+it translates its spatial profile.
+
+Let us consider an intermediate parameter value
+$\mu_3=0.5$ and attempt to approximate the corresponding
+solution in the reduced space
+
+\[
+V_2=\operatorname{span}\{u(\mu_1),u(\mu_2)\}.
+\]
+
+We seek an approximation of the form
+
+\[
+u(x;\mu_3)\approx
+\alpha_1(\mu_3)u(x;\mu_1)
++\alpha_2(\mu_3)u(x;\mu_2).
+\]
 
 <div style="display: flex; flex-direction: column; align-items: center;">
-  <img src="/uploads/notspan3.png" alt="Figure 1" width="400">
-  <div style="text-align: center; margin-top: 0.5em;">
-    Figure 3: Approximation of $u(\mu_3)$ by linear combination of $u(\mu_1)$ and $u(\mu_2)$
-  </div>
-</div>
+  <img src="/uploads/notspan2.png" alt="Intermediate Gaussian solution" width="400">
+    <div style="text-align: center; margin-top: 0.5em;">
+        Figure 3: Target solution associated with $\mu_3=0.5$.
+	  </div>
+	  </div>
 
-<span style="color: purple;">More generally, transport- or convection-dominated effects are difficult to approximate using RBM.</span>
+<div style="display: flex; flex-direction: column; align-items: center;">
+  <img src="/uploads/notspan3.png" alt="Linear approximation of a translated Gaussian" width="400">
+    <div style="text-align: center; margin-top: 0.5em;">
+        Figure 4: Approximation of $u(\mu_3)$ by a linear
+	    combination of $u(\mu_1)$ and $u(\mu_2)$.
+	      </div>
+	      </div>
+
+The resulting approximation is not satisfactory.
+A linear combination of the two snapshots can modify
+the amplitude of the existing peaks, but cannot
+accurately reproduce a narrow peak at a new spatial
+location.
+
+As a result, a large number of snapshots may be
+required to accurately approximate the entire solution
+manifold by a linear reduced space, particularly as
+$\sigma$ decreases.
+
+<p style="color: #205B56; font-weight: 600;">
+More generally, transport- or convection-dominated
+problems can exhibit a slow decay of the Kolmogorov
+widths, limiting the efficiency of classical linear
+Reduced Basis Methods.
+</p>
+
+From the encoder–decoder perspective, this motivates
+the use of nonlinear decoders.
 </div>
 </details>
 
@@ -172,7 +294,7 @@ With RBM, we look for a solution on a manifold which implies a reduction of comp
 
 $$\begin{equation}
   \mathcal{S}_h=\{u_h(\mu)\in V_h| \ \mu \in \mathcal{G}\}.
-\end{equation}$$
+\end{equation}$$ 
 
 RBM can be successful if the Kolmogorov n-width is small, which means that the solution manifold  $\mathcal{S}_h$ (3) might be approximated by a finite set of well-chosen solutions.
 
