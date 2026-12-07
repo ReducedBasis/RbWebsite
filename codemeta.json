@@ -5,7 +5,7 @@
   "description": "A collection of reproducible Python/Jupyter notebooks and web resources devoted to reduced basis methods and model order reduction.",
   "version": "1.0.0",
   "codeRepository": "https://github.com/ReducedBasis/RbWebsite",
-  "url": "https://https://reducedbasis.github.io/",
+  "url": "https://reducedbasis.github.io/",
   "programmingLanguage": [
     "Python",
     "Jupyter Notebook"

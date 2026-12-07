@@ -9,8 +9,8 @@ authors:
 
 version: "1.0.0"
 
-url: "https://URL-DE-VOTRE-SITE"
-repository-code: "https://URL-DU-DEPOT-GIT"
+url: "https://reducedbasis.github.io/"
+repository-code: "https://github.com/ReducedBasis/RbWebsite"
 
 keywords:
   - reduced basis methods
@@ -19,3 +19,5 @@ keywords:
   - Python
   - Jupyter notebooks
   - parameterized PDEs
+
+date-released: 2026-12-07
